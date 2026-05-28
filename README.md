@@ -20,7 +20,7 @@ A complete three-tier demonstration project for a cybersecurity course. It conta
 
 - Python 3.10+
 - MySQL 8.x running locally
-- Node 18+ (only if you want to run the React UI as a real Vite app — the included `App.jsx` also runs as a standalone Claude artifact and needs no toolchain to view).
+- Node 18+ (only if you want to run the React UI as a real Vite app — the included `App.jsx` also runs as a standalone artifact and needs no toolchain to view).
 
 ## 2. Database
 

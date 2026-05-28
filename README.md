@@ -55,11 +55,7 @@ Server listens on `http://127.0.0.1:5000`. Endpoints:
 
 ## 4. Frontend
 
-You have two options.
-
-**Option A — Use the React artifact in this Claude conversation.** It is fully self-contained: the SQL "executor" simulates the MySQL responses in JavaScript so you can demo the entire flow without running the Flask backend at all. Useful for presentations.
-
-**Option B — Run it as a real Vite app pointed at the Flask backend.**
+**Run it as a real Vite app pointed at the Flask backend.**
 
 ```bash
 npm create vite@latest sqli-frontend -- --template react
@@ -67,24 +63,6 @@ cd sqli-frontend
 npm install lucide-react
 # replace src/App.jsx with the App.jsx from this project
 npm run dev
-```
-
-Then edit the `run()` function in `App.jsx` to `fetch()` the real Flask endpoints instead of calling the in-memory `executeLogin` / `executeSearch` simulators:
-
-```jsx
-const run = async () => {
-  const endpoint = `/api/${mode === "vulnerable" ? "vuln" : "secure"}/${tab}`;
-  const payload  = tab === "login"
-    ? { username, password }
-    : { term };
-  const res = await fetch(`http://127.0.0.1:5000${endpoint}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  setResult(await res.json());
-};
-```
 
 ---
 
@@ -97,14 +75,14 @@ With the Flask app running, every attack can be replayed with `curl`. Compare th
 ```bash
 curl -s -X POST http://127.0.0.1:5000/api/vuln/login \
   -H 'Content-Type: application/json' \
-  -d '{"username":"admin'\'' --","password":"anything"}'
+  -d '{"username":"admin'\'' ##","password":"anything"}'
 ```
 → returns `{"ok": true, "row": {"id": 1, "username": "admin", "role": "admin"}}`
 
 ```bash
 curl -s -X POST http://127.0.0.1:5000/api/secure/login \
   -H 'Content-Type: application/json' \
-  -d '{"username":"admin'\'' --","password":"anything"}'
+  -d '{"username":"admin'\'' ##","password":"anything"}'
 ```
 → returns `{"ok": false}`
 
